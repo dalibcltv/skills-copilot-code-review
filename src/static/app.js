@@ -24,6 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const closeLoginModal = document.querySelector(".close-login-modal");
   const loginMessage = document.getElementById("login-message");
+  const announcementBanner = document.getElementById("announcement-banner");
+  const dismissAnnouncementButton = document.getElementById("dismiss-announcement");
 
   // Activity categories with corresponding colors
   const activityTypes = {
@@ -115,6 +117,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Set authentication class on body
     updateAuthBodyClass();
+  }
+
+  function initializeAnnouncementBanner() {
+    const dismissed = localStorage.getItem("announcementDismissed") === "true";
+    if (dismissed && announcementBanner) {
+      announcementBanner.classList.add("hidden");
+    }
+  }
+
+  function dismissAnnouncement() {
+    if (!announcementBanner) return;
+    announcementBanner.classList.add("hidden");
+    localStorage.setItem("announcementDismissed", "true");
   }
 
   // Validate user session with the server
@@ -238,6 +253,9 @@ document.addEventListener("DOMContentLoaded", () => {
   loginButton.addEventListener("click", openLoginModal);
   logoutButton.addEventListener("click", logout);
   closeLoginModal.addEventListener("click", closeLoginModalHandler);
+  if (dismissAnnouncementButton) {
+    dismissAnnouncementButton.addEventListener("click", dismissAnnouncement);
+  }
 
   // Close login modal when clicking outside
   window.addEventListener("click", (event) => {
@@ -863,6 +881,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Initialize app
   checkAuthentication();
+  initializeAnnouncementBanner();
   initializeFilters();
   fetchActivities();
 });
